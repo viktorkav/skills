@@ -1,0 +1,4 @@
+interface:
+  display_name: "Conselho de IAs"
+  short_description: "Três modelos de provedores diferentes deliberam e fecham numa conclusão única"
+  default_prompt: "Use $conselho para levar esta pergunta a um conselho de três modelos e me trazer a conclusão ratificada."

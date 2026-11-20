@@ -7,6 +7,7 @@ Coleção de skills reutilizáveis para agentes de IA, em português brasileiro.
 | Skill | O que faz |
 | --- | --- |
 | [broll](skills/broll/SKILL.md) | Pesquisa vídeos no YouTube para ilustrar um roteiro, relaciona cada apoio à fala e, quando solicitado, baixa e confere os arquivos. |
+| [conselho](skills/conselho/SKILL.md) | Leva uma pergunta a um conselho de três modelos de provedores diferentes, com pareceres, réplicas cruzadas e votação, e fecha numa conclusão única com ata. |
 
 A coleção começa com a evolução da [broll-skill](https://github.com/viktorkav/broll-skill), agora sem depender de uma estrutura pessoal de pastas, canal ou formato de roteiro. Novas skills entram em `skills/<nome>/` com seu próprio `SKILL.md` e arquivos de apoio.
 
@@ -20,30 +21,31 @@ git clone https://github.com/viktorkav/skills.git viktorkav-skills && cd viktork
 
 Copie a pasta **completa** da skill para o diretório pessoal do seu agente:
 
-| Agente | Destino da pasta `broll` |
+| Agente | Destino da pasta `<skill>` |
 | --- | --- |
-| Claude Code | `~/.claude/skills/broll` |
-| Codex | `~/.agents/skills/broll` |
+| Claude Code | `~/.claude/skills/<skill>` |
+| Codex | `~/.agents/skills/<skill>` |
 
-No macOS ou Linux, execute o bloco abaixo a partir da raiz do clone. Para Codex, troque o destino da primeira linha pela alternativa indicada:
+No macOS ou Linux, execute o bloco abaixo a partir da raiz do clone, trocando `skill_name` pela skill desejada. Para Codex, troque o destino pela alternativa indicada:
 
 ```sh
 (
-  skill_destination="$HOME/.claude/skills/broll"
-  # Para Codex: skill_destination="$HOME/.agents/skills/broll"
-  if [ ! -f skills/broll/SKILL.md ]; then
+  skill_name="broll"  # ou "conselho"
+  skill_destination="$HOME/.claude/skills/$skill_name"
+  # Para Codex: skill_destination="$HOME/.agents/skills/$skill_name"
+  if [ ! -f "skills/$skill_name/SKILL.md" ]; then
     printf '%s\n' 'Execute este bloco na raiz do repositório clonado.' >&2
     exit 1
   fi
   mkdir -p "$(dirname "$skill_destination")" &&
     mkdir "$skill_destination" &&
-    cp -R skills/broll/. "$skill_destination/"
+    cp -R "skills/$skill_name/." "$skill_destination/"
 )
 ```
 
-Se o destino já existir, a cópia para sem sobrescrevê-lo ou criar uma pasta `broll/broll`. Para atualizar, compare as versões e preserve suas alterações antes de substituir a instalação. Atualizar o clone com `git pull` não atualiza a cópia instalada.
+Se o destino já existir, a cópia para sem sobrescrevê-lo ou criar uma pasta aninhada. Para atualizar, compare as versões e preserve suas alterações antes de substituir a instalação. Atualizar o clone com `git pull` não atualiza a cópia instalada.
 
-No Windows, copie manualmente `skills/broll` para `.claude/skills/broll` ou `.agents/skills/broll` dentro da sua pasta de usuário. Mantenha `SKILL.md` e os arquivos de apoio juntos; se o destino existir, compare antes de substituir.
+No Windows, copie manualmente `skills/<skill>` para `.claude/skills/<skill>` ou `.agents/skills/<skill>` dentro da sua pasta de usuário. Mantenha `SKILL.md` e os arquivos de apoio juntos; se o destino existir, compare antes de substituir.
 
 Os caminhos seguem a documentação de [skills do Claude Code](https://code.claude.com/docs/en/skills) e de [skills do Codex](https://developers.openai.com/codex/skills). Se a skill não aparecer no agente, reinicie a sessão.
 
@@ -67,7 +69,7 @@ O fluxo usa fontes oficiais e só inclui fontes alternativas se você pedir. A e
 
 Nos downloads, o padrão é resolução mínima de 1080p, sem áudio e preservação do codec original. Você pode ajustar esses requisitos no pedido. A skill registra lacunas quando não encontra material adequado e só declara um arquivo pronto após verificação técnica e inspeção visual.
 
-## Ferramentas necessárias
+## Ferramentas necessárias da broll
 
 - **Pesquisa:** acesso à web ou navegador; também pode usar `yt-dlp` quando disponível. A ausência do CLI não impede uma pesquisa de links.
 - **Download:** `yt-dlp` e os executáveis `ffmpeg` e `ffprobe` acessíveis ao agente.
@@ -75,6 +77,22 @@ Nos downloads, o padrão é resolução mínima de 1080p, sem áudio e preserva�
 
 O suporte completo do `yt-dlp` ao YouTube usa `yt-dlp-ejs` e um runtime JavaScript compatível. A configuração depende da forma de instalação; consulte as [dependências oficiais do yt-dlp](https://github.com/yt-dlp/yt-dlp#dependencies). Instalar a pasta da skill não instala essas ferramentas.
 
+## Usar o conselho
+
+Faça uma pergunta que se responda com uma posição: escolher entre opções, dar o veredito de uma análise ou dizer sim ou não com condições. Indique o material a ler e, se quiser, a pasta onde o conselho grava os arquivos.
+
+```text
+Use a skill conselho: devo migrar o backend de REST para GraphQL agora ou
+depois do lançamento? O material está em ./docs/arquitetura.md.
+```
+
+O agente da sessão atua como Relator: grava um dossiê neutro, sorteia as letras das cadeiras, colhe os pareceres, roda as réplicas cruzadas, confere na fonte as objeções factuais, redige a minuta e a leva à votação. A entrega é a conclusão ratificada, o placar (unânime, maioria ou voto de minerva), as mudanças de posição, o voto vencido e o caminho da `ata.md`.
+
+### Ferramentas necessárias do conselho
+
+- Acesso a modelos de três provedores diferentes (por padrão Claude, GPT e Gemini, nas versões mais altas disponíveis), por subagentes, por um orquestrador multi-provedor ou por API. Sem um deles, o conselho pode seguir com duas cadeiras ou com outra família, se você concordar.
+- Leitura e escrita de arquivos numa pasta compartilhada pelas cadeiras; pesquisa na web quando a pergunta depender de fatos externos.
+
 ## Licença
 
-As instruções deste repositório usam a [licença MIT](LICENSE); os vídeos encontrados continuam sujeitos aos direitos e às condições de uso de seus respectivos titulares.
+As instruções deste repositório usam a [licença MIT](LICENSE); os vídeos encontrados pela broll continuam sujeitos aos direitos e às condições de uso de seus respectivos titulares.
