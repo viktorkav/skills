@@ -8,6 +8,7 @@ Coleção de skills reutilizáveis para agentes de IA, em português brasileiro.
 | --- | --- |
 | [broll](skills/broll/SKILL.md) | Pesquisa vídeos no YouTube para ilustrar um roteiro, relaciona cada apoio à fala e, quando solicitado, baixa e confere os arquivos. |
 | [conselho](skills/conselho/SKILL.md) | Leva uma pergunta a um conselho de três modelos de provedores diferentes, com pareceres, réplicas cruzadas e votação, e fecha numa conclusão única com ata. |
+| [youtube-shopping](skills/youtube-shopping/SKILL.md) | Escolhe os produtos de afiliados de um vídeo pelo tema e pela faixa de preço, confere estoque e envio na loja, decide a oferta entre preço e comissão e marca o SKU exato no YouTube Studio. |
 
 A coleção começa com a evolução da [broll-skill](https://github.com/viktorkav/broll-skill), agora sem depender de uma estrutura pessoal de pastas, canal ou formato de roteiro. Novas skills entram em `skills/<nome>/` com seu próprio `SKILL.md` e arquivos de apoio.
 
@@ -30,7 +31,7 @@ No macOS ou Linux, execute o bloco abaixo a partir da raiz do clone, trocando `s
 
 ```sh
 (
-  skill_name="broll"  # ou "conselho"
+  skill_name="broll"  # ou "conselho", "youtube-shopping"
   skill_destination="$HOME/.claude/skills/$skill_name"
   # Para Codex: skill_destination="$HOME/.agents/skills/$skill_name"
   if [ ! -f "skills/$skill_name/SKILL.md" ]; then
@@ -92,6 +93,23 @@ O agente da sessão atua como Relator: grava um dossiê neutro, sorteia as letra
 
 - Acesso a modelos de três provedores diferentes (por padrão Claude, GPT e Gemini, nas versões mais altas disponíveis), por subagentes, por um orquestrador multi-provedor ou por API. Sem um deles, o conselho pode seguir com duas cadeiras ou com outra família, se você concordar.
 - Leitura e escrita de arquivos numa pasta compartilhada pelas cadeiras; pesquisa na web quando a pergunta depender de fatos externos.
+
+## Usar a youtube-shopping
+
+Indique o vídeo (link, ID ou roteiro) e, se quiser, ajuste os padrões: 5 produtos distintos, entre R$ 100 e R$ 3.000, com estoque e envio no Brasil e tolerância de 5% no preço para ficar com a oferta de comissão maior.
+
+```text
+Use a skill youtube-shopping para marcar os produtos deste vídeo:
+https://youtu.be/... Prefira o meu mouse e o meu controle quando
+estiverem disponíveis.
+```
+
+A skill parte do tema do vídeo, troca o item fora da faixa por um equivalente dentro dela, confere cada oferta na página atual da loja e descarta a que não confirma estoque nacional. Entre ofertas do mesmo modelo, fica com a mais barata, a menos que outra pague comissão maior custando até 5% a mais. A entrega é a vitrine salva no Studio e um registro com loja, vendedor, preço, comissão e razão de cada produto.
+
+### Ferramentas necessárias da youtube-shopping
+
+- Navegador com acesso ao YouTube Studio de um canal aceito no programa de afiliados do YouTube Shopping.
+- Acesso às páginas das lojas para conferir estoque, envio e vendedor.
 
 ## Licença
 

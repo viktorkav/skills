@@ -1,0 +1,4 @@
+interface:
+  display_name: "YouTube Shopping"
+  short_description: "Escolha, confira e marque os produtos de afiliados de um vídeo"
+  default_prompt: "Use $youtube-shopping para escolher e marcar os produtos do YouTube Shopping deste vídeo, conferindo estoque e preço na loja."
