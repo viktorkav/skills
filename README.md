@@ -1,5 +1,7 @@
 # Skills do ViktorKav
 
+> Faz parte da [base de IA do ViktorKav](https://github.com/viktorkav/ia), com prompts, skills e projetos inteiros para usar como ponto de partida.
+
 Coleção de skills reutilizáveis para agentes de IA, em português brasileiro. Cada pasta em `skills/` reúne as instruções e referências de uma skill e pode ser instalada separadamente.
 
 ## Disponíveis
