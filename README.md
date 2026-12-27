@@ -9,6 +9,7 @@ Coleção de skills reutilizáveis para agentes de IA, em português brasileiro.
 | Skill | O que faz |
 | --- | --- |
 | [broll](skills/broll/SKILL.md) | Pesquisa vídeos no YouTube para ilustrar um roteiro, relaciona cada apoio à fala e, quando solicitado, baixa e confere os arquivos. |
+| [ciclo-critica](skills/ciclo-critica/SKILL.md) | Uma IA faz e outra, de outra empresa, critica só o resultado, em rodadas com regra de parada. Chama Claude Code, Codex e Antigravity pela linha de comando. |
 | [conselho](skills/conselho/SKILL.md) | Leva uma pergunta a um conselho de três modelos de provedores diferentes, com pareceres, réplicas cruzadas e votação, e fecha numa conclusão única com ata. |
 | [youtube-shopping](skills/youtube-shopping/SKILL.md) | Escolhe os produtos de afiliados de um vídeo pelo tema e pela faixa de preço, confere estoque e envio na loja, decide a oferta entre preço e comissão e marca o SKU exato no YouTube Studio. |
 
@@ -33,7 +34,7 @@ No macOS ou Linux, execute o bloco abaixo a partir da raiz do clone, trocando `s
 
 ```sh
 (
-  skill_name="broll"  # ou "conselho", "youtube-shopping"
+  skill_name="broll"  # ou "ciclo-critica", "conselho", "youtube-shopping"
   skill_destination="$HOME/.claude/skills/$skill_name"
   # Para Codex: skill_destination="$HOME/.agents/skills/$skill_name"
   if [ ! -f "skills/$skill_name/SKILL.md" ]; then
@@ -79,6 +80,32 @@ Nos downloads, o padrão é resolução mínima de 1080p, sem áudio e preserva�
 - **Conferência:** capacidade de abrir imagens ou vídeos para inspecionar os arquivos baixados.
 
 O suporte completo do `yt-dlp` ao YouTube usa `yt-dlp-ejs` e um runtime JavaScript compatível. A configuração depende da forma de instalação; consulte as [dependências oficiais do yt-dlp](https://github.com/yt-dlp/yt-dlp#dependencies). Instalar a pasta da skill não instala essas ferramentas.
+
+## Usar a ciclo-critica
+
+Diga o que precisa ficar pronto e, se quiser, quem faz, quem critica e o limite de rodadas ou de tempo.
+
+```text
+Use a skill ciclo-critica nesta página de orçamento. Você corrige e o Codex
+critica, vendo só as capturas. No máximo 4 rodadas.
+```
+
+O agente da sessão fecha um contrato com você: a meta, as prioridades, o que não pode mudar, as verificações automáticas e a lista de defeitos que impedem a entrega. A cada rodada, um crítico novo examina só o resultado. O agente confere cada achado antes de mandar corrigir, e o ciclo para no ponto combinado. A entrega traz os defeitos por rodada, as pendências e o que foi recusado.
+
+Para uma crítica avulsa, sem o ciclo, chame o script direto:
+
+```sh
+python3 skills/ciclo-critica/scripts/critico.py criticar \
+  --autor claude --critico antigravity \
+  --tarefa tarefa.md --prova captura.png --saida critica.md
+```
+
+### Ferramentas necessárias da ciclo-critica
+
+- Python 3.9 ou mais novo, sem pacotes extras.
+- Pelo menos duas destas CLIs, instaladas e conectadas à sua conta: [Claude Code](https://code.claude.com/docs/en/overview) (`claude`), [Codex](https://developers.openai.com/codex/cli) (`codex`) e [Antigravity](https://antigravity.google) (`agy`). Cada crítica consome a cota da conta usada, e o acesso pela linha de comando depende do seu plano.
+
+A skill foi testada no macOS com as três CLIs.
 
 ## Usar o conselho
 

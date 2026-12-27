@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ciclo de crítica"
+  short_description: "Uma IA faz, outra de outra empresa critica, e o ciclo tem hora de parar"
+  default_prompt: "Use $ciclo-critica para revisar esta entrega com uma IA de outra empresa até ela fechar."
