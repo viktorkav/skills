@@ -10,7 +10,7 @@ Coleção de skills reutilizáveis para agentes de IA, em português brasileiro.
 | --- | --- |
 | [broll](skills/broll/SKILL.md) | Pesquisa vídeos no YouTube para ilustrar um roteiro, relaciona cada apoio à fala e, quando solicitado, baixa e confere os arquivos. |
 | [ciclo-critica](skills/ciclo-critica/SKILL.md) | Uma IA faz e outra, de outra empresa, critica só o resultado, em rodadas com regra de parada. Chama Claude Code, Codex e Antigravity pela linha de comando. |
-| [conselho](skills/conselho/SKILL.md) | Leva uma pergunta a um conselho de três modelos de provedores diferentes, com pareceres, réplicas cruzadas e votação, e fecha numa conclusão única com ata. |
+| [conselho](skills/conselho/SKILL.md) | Leva uma pergunta a um conselho de três modelos de empresas diferentes (Claude Opus 5.6, GPT-6.3 Astra e Gemini 4 Neon), com pareceres, réplicas cruzadas e votação, e fecha numa conclusão única com ata. Chama Claude Code, Codex e Antigravity pela linha de comando. |
 | [youtube-shopping](skills/youtube-shopping/SKILL.md) | Escolhe os produtos de afiliados de um vídeo pelo tema e pela faixa de preço, confere estoque e envio na loja, decide a oferta entre preço e comissão e marca o SKU exato no YouTube Studio. |
 
 A coleção começa com a evolução da [broll-skill](https://github.com/viktorkav/broll-skill), agora sem depender de uma estrutura pessoal de pastas, canal ou formato de roteiro. Novas skills entram em `skills/<nome>/` com seu próprio `SKILL.md` e arquivos de apoio.
@@ -116,12 +116,19 @@ Use a skill conselho: devo migrar o backend de REST para GraphQL agora ou
 depois do lançamento? O material está em ./docs/arquitetura.md.
 ```
 
-O agente da sessão atua como Relator: grava um dossiê neutro, sorteia as letras das cadeiras, colhe os pareceres, roda as réplicas cruzadas, confere na fonte as objeções factuais, redige a minuta e a leva à votação. A entrega é a conclusão ratificada, o placar (unânime, maioria ou voto de minerva), as mudanças de posição, o voto vencido e o caminho da `ata.md`.
+O agente da sessão atua como Relator: grava um dossiê neutro e o congela com hash, sorteia as letras das cadeiras, colhe os três pareceres em paralelo, roda as réplicas cruzadas, confere na fonte as objeções factuais, redige a minuta e a leva à votação. A entrega é a conclusão, o placar (unânime, maioria ou voto de minerva), as mudanças de posição, o voto vencido e o caminho da `ata.md`.
+
+Para decisão do dia a dia, peça o **conselho econômico**: esforço médio, duas rodadas e nenhuma votação. São 6 chamadas, contra 9 a 12 do completo.
+
+As cadeiras padrão, em dezembro de 2026, são Claude Opus 5.6, GPT-6.3 Astra e Gemini 4 Neon. Se a sua conta não tem um deles, o agente propõe o equivalente do mesmo provedor e avisa a troca. Você também pode escolher os modelos no pedido.
 
 ### Ferramentas necessárias do conselho
 
-- Acesso a modelos de três provedores diferentes (por padrão Claude, GPT e Gemini, nas versões mais altas disponíveis), por subagentes, por um orquestrador multi-provedor ou por API. Sem um deles, o conselho pode seguir com duas cadeiras ou com outra família, se você concordar.
-- Leitura e escrita de arquivos numa pasta compartilhada pelas cadeiras; pesquisa na web quando a pergunta depender de fatos externos.
+- Python 3.9 ou mais novo, sem pacotes extras.
+- As CLIs [Claude Code](https://code.claude.com/docs/en/overview) (`claude`), [Codex](https://developers.openai.com/codex/cli) (`codex`) e [Antigravity](https://antigravity.google) (`agy`), instaladas e conectadas à sua conta. Cada chamada consome a cota da conta usada, e o acesso pela linha de comando depende do seu plano. Sem uma delas, o conselho pode seguir com duas cadeiras ou com outra empresa, se você concordar.
+- Quem já usa um orquestrador, subagentes ou API pode abrir as cadeiras por lá: a skill imprime o texto de cada despacho.
+
+O material do dossiê é enviado aos três provedores. A skill foi testada no macOS com as três CLIs, no modo econômico e na votação do completo.
 
 ## Usar a youtube-shopping
 
